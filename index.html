@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How a Desktop Turns On | Live Simulator</title>
+  <meta name="description" content="Learn how a desktop computer powers on: wall socket, UPS, CPU cabinet and monitor. An interactive live simulator by Abhrajyoti Dutta.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>How Does a Desktop Turn On?</h1>
+      <p>A live simulator to learn the basics of a computer</p>
+    </div>
+    <div class="tools">
+      <button id="soundBtn" type="button" aria-pressed="true">🔊 Sound on</button>
+      <button id="resetBtn" type="button">↺ Start again</button>
+    </div>
+  </header>
+
+  <ol class="steps" id="steps">
+    <li><span>1</span>Wall Switch</li>
+    <li><span>2</span>UPS</li>
+    <li><span>3</span>CPU</li>
+    <li><span>4</span>Monitor</li>
+  </ol>
+
+  <main>
+    <section class="stage">
+      <svg id="scene" viewBox="0 0 1000 610" role="group" aria-label="Desktop computer power setup">
+        <defs>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#27346b"/><stop offset="1" stop-color="#1a2248"/>
+          </linearGradient>
+          <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9a6a45"/><stop offset="1" stop-color="#6b452c"/>
+          </linearGradient>
+          <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3b4256"/><stop offset=".5" stop-color="#232838"/><stop offset="1" stop-color="#151926"/>
+          </linearGradient>
+          <linearGradient id="wallpaper" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1d6fe0"/><stop offset=".55" stop-color="#6b4fd8"/><stop offset="1" stop-color="#ef6aa0"/>
+          </linearGradient>
+          <clipPath id="screenClip"><rect x="636" y="196" width="310" height="196" rx="4"/></clipPath>
+        </defs>
+
+        <rect width="1000" height="610" rx="18" fill="url(#wall)"/>
+        <rect y="500" width="1000" height="22" fill="url(#desk)"/>
+        <path d="M0 522H1000V592Q1000 610 982 610H18Q0 610 0 592Z" fill="#141a38"/>
+
+        <!-- Power cables -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke="#05070f" stroke-width="10">
+            <path d="M115 310V545H255V500"/>
+            <path d="M315 500V564H495V500"/>
+            <path d="M345 500V586H791V500"/>
+          </g>
+          <path class="video" d="M548 300C600 300 590 450 660 440S700 370 720 360" stroke="#0b0e1c" stroke-width="7"/>
+          <g id="wire1" class="wire"><path class="fill" pathLength="100" d="M115 310V545H255V500"/><path class="dots" d="M115 310V545H255V500"/></g>
+          <g id="wire2" class="wire"><path class="fill" pathLength="100" d="M315 500V564H495V500"/><path class="dots" d="M315 500V564H495V500"/></g>
+          <g id="wire3" class="wire"><path class="fill" pathLength="100" d="M345 500V586H791V500"/><path class="dots" d="M345 500V586H791V500"/></g>
+          <g id="wire4" class="wire signal"><path class="fill" pathLength="100" d="M548 300C600 300 590 450 660 440S700 370 720 360"/><path class="dots" d="M548 300C600 300 590 450 660 440S700 370 720 360"/></g>
+        </g>
+
+        <!-- Wall socket board -->
+        <g id="socket" class="device" tabindex="0" role="button" aria-label="Socket board switch">
+          <rect class="ring" x="42" y="150" width="146" height="170" rx="18"/>
+          <rect x="50" y="158" width="130" height="154" rx="12" fill="#eef1f8"/>
+          <circle cx="115" cy="268" r="30" fill="#d5dae8"/>
+          <rect x="99" y="256" width="32" height="40" rx="9" fill="#232838"/>
+          <rect x="82" y="176" width="66" height="54" rx="8" fill="#c3c9da"/>
+          <g id="rocker">
+            <rect x="90" y="182" width="50" height="42" rx="6" fill="#fff"/>
+            <rect class="rockerShade" x="90" y="203" width="50" height="21" rx="6" fill="#aab1c6"/>
+            <rect class="rockerMark" x="106" y="189" width="18" height="6" rx="3" fill="#aab1c6"/>
+          </g>
+          <circle id="socketLed" class="led" cx="163" cy="176" r="6"/>
+          <text class="label" x="115" y="138">Socket Board</text>
+        </g>
+
+        <!-- UPS -->
+        <g id="ups" class="device" tabindex="0" role="button" aria-label="UPS power button">
+          <rect class="ring" x="222" y="324" width="156" height="182" rx="18"/>
+          <rect x="230" y="332" width="140" height="168" rx="12" fill="url(#metal)"/>
+          <rect x="248" y="348" width="104" height="44" rx="6" fill="#07130f"/>
+          <text id="upsText" class="lcd" x="300" y="375">OFF</text>
+          <circle class="btnBack" cx="300" cy="432" r="27" fill="#0c0f1a"/>
+          <path class="powerIcon" d="M300 418v14M290 424a14 14 0 1 0 20 0"/>
+          <circle id="upsLed" class="led" cx="348" cy="432" r="6"/>
+          <path d="M254 476H346M254 486H346" stroke="#0c0f1a" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" x="300" y="312">UPS</text>
+        </g>
+
+        <!-- CPU cabinet -->
+        <g id="cpu" class="device" tabindex="0" role="button" aria-label="CPU power button">
+          <rect class="ring" x="412" y="214" width="144" height="292" rx="18"/>
+          <rect x="420" y="222" width="128" height="278" rx="12" fill="url(#metal)"/>
+          <rect x="436" y="238" width="96" height="14" rx="4" fill="#0c0f1a"/>
+          <rect x="436" y="260" width="96" height="14" rx="4" fill="#0c0f1a"/>
+          <circle class="btnBack" cx="484" cy="310" r="25" fill="#0c0f1a"/>
+          <path class="powerIcon" d="M484 297v13M475 302a13 13 0 1 0 18 0"/>
+          <circle id="cpuLed" class="led" cx="461" cy="352" r="6"/>
+          <circle id="hddLed" class="led" cx="507" cy="352" r="6"/>
+          <circle cx="484" cy="426" r="48" fill="#090c15"/>
+          <g id="fan">
+            <g fill="#4a536e">
+              <path d="M484 426C470 402 478 385 498 384C502 402 496 416 484 426Z"/>
+              <path d="M484 426C508 412 525 420 526 440C508 444 494 438 484 426Z"/>
+              <path d="M484 426C498 450 490 467 470 468C466 450 472 436 484 426Z"/>
+              <path d="M484 426C460 440 443 432 442 412C460 408 474 414 484 426Z"/>
+            </g>
+            <circle cx="484" cy="426" r="11" fill="#77809d"/>
+          </g>
+          <circle id="fanGlow" cx="484" cy="426" r="48" fill="none" stroke-width="3"/>
+          <text class="label" x="484" y="202">CPU (Cabinet)</text>
+        </g>
+
+        <!-- Monitor -->
+        <g id="monitor" class="device" tabindex="0" role="button" aria-label="Monitor">
+          <rect class="ring" x="616" y="176" width="350" height="248" rx="20"/>
+          <path d="M766 414h50l10 74h-70z" fill="#2b3145"/>
+          <rect x="726" y="486" width="130" height="14" rx="7" fill="#353c54"/>
+          <rect x="624" y="184" width="334" height="232" rx="14" fill="#111522"/>
+          <g clip-path="url(#screenClip)">
+            <rect x="636" y="196" width="310" height="196" fill="#020308"/>
+
+            <g id="scrNoSignal" class="screen">
+              <rect x="716" y="265" width="150" height="56" rx="8" fill="#10152a" stroke="#4a557f"/>
+              <text class="scr" x="791" y="299">No Signal</text>
+            </g>
+
+            <g id="scrPost" class="screen mono">
+              <text x="650" y="222">BIOS  -  Power On Self Test</text>
+              <text class="post" x="650" y="250">Processor ........ OK</text>
+              <text class="post" x="650" y="272">RAM 8 GB ......... OK</text>
+              <text class="post" x="650" y="294">Hard Disk / SSD .. OK</text>
+              <text class="post" x="650" y="316">Keyboard, Mouse .. OK</text>
+              <text class="post" x="650" y="350">Loading Operating System...</text>
+            </g>
+
+            <g id="scrBoot" class="screen">
+              <rect x="636" y="196" width="310" height="196" fill="#071433"/>
+              <g fill="#4cc2ff">
+                <path d="M766 236h23v23h-23zM793 236h23v23h-23zM766 263h23v23h-23zM793 263h23v23h-23z"/>
+              </g>
+              <text id="bootText" class="scr" x="791" y="325">Starting...</text>
+              <rect x="711" y="346" width="160" height="8" rx="4" fill="#24335f"/>
+              <rect id="bootBar" x="711" y="346" width="0" height="8" rx="4" fill="#4cc2ff"/>
+            </g>
+
+            <g id="scrDesktop" class="screen">
+              <rect x="636" y="196" width="310" height="196" fill="url(#wallpaper)"/>
+              <g fill="#fff">
+                <rect x="650" y="210" width="28" height="24" rx="4" fill="#ffd45c"/>
+                <rect x="650" y="258" width="28" height="28" rx="6" fill="#5ce0a0"/>
+                <rect x="650" y="310" width="28" height="28" rx="14"/>
+              </g>
+              <g class="icons">
+                <text x="664" y="247">Files</text><text x="664" y="299">Paint</text><text x="664" y="351">Internet</text>
+              </g>
+              <text class="scr big" x="810" y="285">Welcome!</text>
+              <text class="scr" x="810" y="309">Your computer is ON</text>
+              <rect x="636" y="366" width="310" height="26" fill="#0c1024" opacity=".85"/>
+              <rect x="646" y="371" width="16" height="16" rx="3" fill="#4cc2ff"/>
+              <text id="clock" class="scr small" x="912" y="384">00:00</text>
+            </g>
+
+            <g id="scrShut" class="screen">
+              <rect x="636" y="196" width="310" height="196" fill="#0d2a5c"/>
+              <circle class="spinner" cx="791" cy="270" r="20"/>
+              <text class="scr" x="791" y="330">Shutting down...</text>
+            </g>
+          </g>
+          <circle id="monLed" class="led" cx="936" cy="404" r="5"/>
+          <text class="label" x="791" y="164">Monitor</text>
+        </g>
+
+        <!-- Keyboard and mouse -->
+        <g fill="#cfd5e8">
+          <rect x="612" y="503" width="92" height="12" rx="3"/>
+          <ellipse cx="910" cy="508" rx="22" ry="9"/>
+        </g>
+
+        <!-- Pointing hand -->
+        <g id="pointer" aria-hidden="true"><text x="0" y="0">👆</text></g>
+      </svg>
+
+      <button id="actionBtn" type="button">Press the Socket Board Switch</button>
+      <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    </section>
+
+    <aside>
+      <div class="card" aria-live="polite">
+        <span class="badge" id="badge">Ready</span>
+        <h2 id="title"></h2>
+        <p id="text"></p>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="card">
+        <h3>Power path</h3>
+        <p class="path">⚡ Wall → 🔋 UPS → 🖥️ CPU and Monitor</p>
+        <h3>Live activity</h3>
+        <ul id="log"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" role="status"></div>
+
+  <footer>Created and Designed By <strong>Abhrajyoti Dutta</strong></footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
